@@ -1,0 +1,10 @@
+{
+  "name": "edge-or-luck",
+  "displayName": "Edge or Luck",
+  "description": "Backtest check for your trades: give it your list of trades and get an answer — is there an edge, or did you just get lucky?",
+  "author": {
+    "name": "FIAT LVX",
+    "url": "https://t.me/fiatlvxtrading"
+  },
+  "license": "MIT"
+}

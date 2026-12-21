@@ -1,0 +1,115 @@
+{
+  "_about": "All method and styling numbers.",
+  "checks": {
+    "_edge": "Edge: average trade, 95% interval — bootstrap of trades, as orb.bootstrap_ci (B=2000, seed=0, percentiles 2.5 and 97.5).",
+    "CI_BOOTSTRAP_SAMPLES": 2000,
+    "CI_SEED": 0,
+    "CI_LEVEL_PCT": 95,
+    "_top": "Shares of the best trades that are removed, rounded up.",
+    "TOP_SHARES": [
+      0.01,
+      0.05
+    ],
+    "_ladder": "Cost ladder: multipliers of your costs — \"no costs\", \"your commission\", ×2, ×3. If you have no costs (0) — a grid in market units: % of the trade amount or ¢ per share (on entry and the same on exit).",
+    "COST_MULTIPLIERS": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "_fan": "Path fan: block bootstrap of daily results, block of 20 days, 1000 paths, seed 20261205.",
+    "FAN_PATHS": 1000,
+    "FAN_BLOCK_DAYS": 20,
+    "FAN_SEED": 20261205,
+    "FAN_DD_QUANTILE": 0.05,
+    "_periods": "History shorter than MIN_YEARS_FOR_QUARTERS years — months instead of quarters. Rolling window of ROLLING_MONTHS months, if the history is not shorter than MIN_YEARS_FOR_ROLLING years.",
+    "MIN_YEARS_FOR_QUARTERS": 2,
+    "MIN_YEARS_FOR_ROLLING": 2,
+    "ROLLING_MONTHS": 12,
+    "_later": "How many days later the start is (\"a year\") and the step of start dates.",
+    "LATER_START_DAYS": 365,
+    "START_DATES_FREQ": "MS",
+    "_big": "How many best trades to look at.",
+    "TOP_N_BIG_WINS": 10,
+    "_size": "How much to put on a trade: the ladder steps — risk per trade, % of account; for each step the drawdown in a bad case (FAN_DD_QUANTILE) is shown, plus the current risk.",
+    "SIZE_LADDER_PCT": [0.5, 1, 2, 3],
+    "DAYS_PER_MONTH": 30.44,
+    "DAYS_PER_YEAR": 365.25,
+    "COST_GRID_IF_ZERO": {
+      "pct": [
+        0,
+        0.01,
+        0.02,
+        0.05,
+        0.1
+      ],
+      "cents_per_share": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ]
+    },
+    "LATER_POINTS_MAX": 5,
+    "_later_points": "On the sheet: no more than LATER_POINTS_MAX starts — the start of each year (at an even step, if there are more years).",
+    "PARTIAL_YEAR_DAYS": 10,
+    "_partial": "A year is partial if the history starts later than day PARTIAL_YEAR_DAYS of the year or ends earlier than PARTIAL_YEAR_DAYS days before its end (only a caption on the sheet)."
+  },
+  "style": {
+    "_about": "Style — slides of the author's videos and agreed block samples (header, costs). Font Onest (OFL, fonts/OFL.txt), static weights 400/600/700/800 from the variable Onest.ttf.",
+    "W": 1920,
+    "DPI": 100,
+    "PX_TO_PT": 0.75,
+    "BG": "#0b0b0c",
+    "TXT": "#e8e8ec",
+    "GREY": "#85858c",
+    "LINE": "#1f1f23",
+    "BAND": "#2a2a30",
+    "BLUE": "#4c8dff",
+    "GREEN": "#4ade80",
+    "RED": "#f05252",
+    "PILL": "#1f1f23",
+    "PILL_GREEN": "#1f4d2e",
+    "PILL_RED": "#4d1f22",
+    "FONTS": {
+      "400": "fonts/Onest-400.ttf",
+      "600": "fonts/Onest-600.ttf",
+      "700": "fonts/Onest-700.ttf",
+      "800": "fonts/Onest-800.ttf"
+    },
+    "BLOCK_H": 900,
+    "HEADER_H": 900,
+    "MARGIN": 58,
+    "SIGNATURE": "FIAT LVX",
+    "CHANNEL": "@fiatlvxtrading",
+    "COLUMNS": 2,
+    "_layout": "Sheet: header across the full width, then slide blocks of width W, COLUMNS in a row.",
+    "CHANNEL_URL": "https://t.me/fiatlvxtrading",
+    "YOUTUBE": [
+      [
+        "@fiatlvx_ru",
+        "https://www.youtube.com/@fiatlvx_ru"
+      ],
+      [
+        "@fiatlvx_trading",
+        "https://www.youtube.com/@fiatlvx_trading"
+      ]
+    ],
+    "LOGO": "mark_cut.png",
+    "MD_TREND": "#f5a524",
+    "_brand": "Channel: LOGO — the logo in assets/ (sheet: on the right of the header the logo, SIGNATURE, Telegram CHANNEL, YouTube YOUTUBE; report.md: the first line is text — SIGNATURE · Telegram CHANNEL · YouTube YOUTUBE, with links). Chat: the channel line once, the last line: SIGNATURE · Telegram CHANNEL (a link), the same in every language.",
+    "_report_md": "report.md: one file, no pictures. The first line — the channel with links (SIGNATURE, CHANNEL, CHANNEL_URL, YOUTUBE). Mermaid charts (xychart) only where a picture shows more than the text and the table — how things go over time: the account curve (values at the end of each month, history shorter than 2 years — of each week; lines BLUE, GREY, RED), the best trades by year, the result by year and by quarter (month), starting later, the average trade by year (with a trend, MD_TREND). A result above or below zero (or the starting account) — one line: blue above, red below, grey — the base line. Under each chart — what every line and bar means. claude.ai and GitHub draw Mermaid right in the text. Captions in languages — strings.json."
+  },
+  "verdicts": {
+    "_about": "Thresholds of the \"fine / danger\" verdict on the sheet and in chat. They do not change the checks — only the caption.",
+    "EDGE": "there is an edge if the whole range of the average trade (in money / % of account, as on the sheet) is above zero",
+    "TOP_SHARE_FOR_VERDICT": 0.05,
+    "COST_SAFE_MULT": 2,
+    "WINRATE_MARGIN_PP": 5,
+    "YEARS_MIN_PLUS_SHARE": 0.67,
+    "QUARTERS_MAX_MINUS_SHARE": 0.34,
+    "DECAY_MIN_RATIO": 0.5,
+    "BIG_MAX_RATIO_TO_EVEN": 2
+  }
+}
